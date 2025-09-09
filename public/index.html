@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audio Record Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Submit Your Details and Audio</h1>
+      <form id="dataForm">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required />
+        </div>
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="0" required />
+        </div>
+        <div class="field">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+            <option value="prefer_not_to_say">Prefer not to say</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bmi">BMI</label>
+          <input id="bmi" name="bmi" type="number" step="0.1" min="0" required />
+        </div>
+
+        <div class="recorder">
+          <div class="controls">
+            <button type="button" id="startBtn">Start Recording</button>
+            <button type="button" id="stopBtn" disabled>Stop Recording</button>
+            <button type="button" id="playBtn" disabled>Play</button>
+            <button type="button" id="pauseBtn" disabled>Pause</button>
+            <button type="button" id="resetBtn" disabled>Reset</button>
+          </div>
+          <audio id="audioPreview" controls></audio>
+          <div id="recordingStatus" class="status">Not recording</div>
+        </div>
+
+        <button id="submitBtn" type="submit" disabled>Submit</button>
+        <div id="result" class="result" role="status"></div>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
